@@ -1,0 +1,37 @@
+<header>
+  <h1>Patients</h1>
+  <a class="btn" routerLink="/patients/new">+ New patient</a>
+</header>
+
+<section class="card filters">
+  <label>Search
+    <input #s placeholder="Name or mobile" (input)="search.set(s.value)">
+  </label>
+  <label>Gender
+    <select #g (change)="gender.set(g.value)">
+      <option>All</option>
+      <option>Male</option>
+      <option>Female</option>
+    </select>
+  </label>
+  <label>Last visit
+    <input #d type="date" (input)="visitDate.set(d.value)">
+  </label>
+</section>
+
+<section class="card table">
+  <table>
+    <tr><th>Name</th><th>Mobile</th><th>Age</th><th>Last visit</th><th></th></tr>
+    @for (p of filtered(); track p.id) {
+      <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.phone }}</td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.lastVisit }}</td>
+        <td><a class="btn" [routerLink]="['/patients', p.id]">View file</a></td>
+      </tr>
+    } @empty {
+      <tr><td colspan="5">No patients found</td></tr>
+    }
+  </table>
+</section>

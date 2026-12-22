@@ -1,0 +1,39 @@
+@if (patient(); as p) {
+  <h1>Visit: {{ p.name }}</h1>
+  <p class="warn">Drug allergies: {{ p.allergy || 'None recorded' }}</p>
+
+  <form [formGroup]="form">
+    <section class="card">
+      <h2>Vital signs</h2>
+      <div class="grid">
+        <label>Blood pressure <input formControlName="bloodPressure"></label>
+        <label>Temperature <input formControlName="temperature"></label>
+        <label>Pulse <input formControlName="pulse"></label>
+        <label>Weight (kg) <input formControlName="weight"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Complaint and diagnosis</h2>
+      <label>Complaint <textarea formControlName="complaint" rows="3"></textarea></label>
+      <label>Diagnosis <textarea formControlName="diagnosis" rows="3"></textarea></label>
+    </section>
+
+    <section class="card">
+      <h2>Follow-up</h2>
+      <div class="grid">
+        <label>Required tests <input formControlName="tests"></label>
+        <label>Follow-up date <input type="date" formControlName="followUp"></label>
+      </div>
+    </section>
+
+    @if (form.invalid && form.touched) {
+      <p class="warn">Complaint and diagnosis are required.</p>
+    }
+
+    <button type="button" class="main" (click)="save(true)">Save and write prescription</button>
+    <button type="button" (click)="save(false)">Save only</button>
+  </form>
+} @else {
+  <p>Patient not found</p>
+}

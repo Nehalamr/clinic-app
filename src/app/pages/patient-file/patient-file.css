@@ -1,0 +1,6 @@
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.tabs button { border: 1px solid #C5CDD3; background: #fff; border-radius: 8px; padding: 8px 18px; font: inherit; cursor: pointer; }
+.tabs button.active { background: var(--main); border-color: var(--main); color: #fff; }
+.card { background: #fff; border: 1px solid #E1E6E9; border-radius: 12px; padding: 20px; }
+.btn { background: var(--main); color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 8px; }

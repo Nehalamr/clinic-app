@@ -1,0 +1,8 @@
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 16px 0; }
+.card { background: #fff; border: 1px solid #E1E6E9; border-radius: 12px; padding: 20px; }
+.stats strong { display: block; font-size: 30px; }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #E1E6E9; }
+.btn { display: inline-block; background: var(--main); color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 8px; }

@@ -1,0 +1,56 @@
+<h1>Add patient</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <section class="card">
+    <h2>Personal information</h2>
+    <div class="grid">
+      <label>First name <input formControlName="firstName"></label>
+      <label>Family name <input formControlName="lastName"></label>
+      <label>National ID <input formControlName="nationalId" maxlength="14"></label>
+      <label>Date of birth <input type="date" formControlName="birthDate"></label>
+      <label>Gender
+        <select formControlName="gender"><option>Male</option><option>Female</option></select>
+      </label>
+      <label>Blood type
+        <select formControlName="bloodType">
+          <option value="">Unknown</option>
+          @for (b of bloodTypes; track b) { <option>{{ b }}</option> }
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Phone numbers</h2>
+    <div class="grid">
+      <label>Mobile <input type="tel" formControlName="phone"></label>
+      <ng-container formArrayName="otherPhones">
+        @for (c of form.controls.otherPhones.controls; track c) {
+          <label>Other number <input type="tel" [formControlName]="$index"></label>
+        }
+      </ng-container>
+    </div>
+    <button type="button" class="secondary" (click)="addPhone()">+ Add number</button>
+  </section>
+
+  <section class="card">
+    <h2>Medical history</h2>
+    @for (c of conditionList; track c) {
+      <label class="check"><input type="checkbox" (change)="toggle(c)"> {{ c }}</label>
+    }
+    <label>Drug allergies <input formControlName="allergy"></label>
+  </section>
+
+  <section class="card">
+    <h2>Patient photo</h2>
+    <input type="file" accept="image/*" (change)="pickPhoto($event)">
+    @if (photo()) { <img [src]="photo()" alt="Patient photo"> }
+  </section>
+
+  @if (form.invalid && form.touched) {
+    <p class="error">Fill in the names, date of birth, a 14-digit national ID and a valid mobile number.</p>
+  }
+
+  <button type="submit">Save patient</button>
+  <a routerLink="/patients">Cancel</a>
+</form>

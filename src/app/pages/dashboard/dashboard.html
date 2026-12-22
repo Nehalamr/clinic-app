@@ -1,0 +1,29 @@
+<header>
+  <h1>Dashboard</h1>
+  <a class="btn" routerLink="/booking">+ Book appointment</a>
+</header>
+
+<section class="stats">
+  @for (item of stats; track item.label) {
+    <div class="card">
+      <span>{{ item.label }}</span>
+      <strong>{{ item.value }}</strong>
+    </div>
+  }
+</section>
+
+<section class="card table">
+  <h2>Today's appointments</h2>
+  <table>
+    <tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th><th></th></tr>
+    @for (a of appointments; track a.id) {
+      <tr>
+        <td>{{ a.time }}</td>
+        <td>{{ a.patient }}</td>
+        <td>{{ a.doctor }}</td>
+        <td>{{ a.status }}</td>
+        <td><a class="btn" [routerLink]="['/visit', a.id]">Start visit</a></td>
+      </tr>
+    }
+  </table>
+</section>

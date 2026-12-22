@@ -1,0 +1,37 @@
+@if (patient(); as p) {
+  <header>
+    <h1>{{ p.name }}</h1>
+    <a class="btn" routerLink="/booking">Book appointment</a>
+  </header>
+
+  <div class="tabs">
+    <button [class.active]="tab() === 'info'" (click)="tab.set('info')">Information</button>
+    <button [class.active]="tab() === 'visits'" (click)="tab.set('visits')">Visits</button>
+    <button [class.active]="tab() === 'rx'" (click)="tab.set('rx')">Prescriptions</button>
+  </div>
+
+  <section class="card">
+    @if (tab() === 'info') {
+      <p><b>Age:</b> {{ p.age }}</p>
+      <p><b>Gender:</b> {{ p.gender }}</p>
+      <p><b>Blood type:</b> {{ p.bloodType || 'Unknown' }}</p>
+      <p><b>Mobile:</b> {{ p.phone }}</p>
+      <p><b>Chronic conditions:</b> {{ p.conditions?.join(', ') || 'None recorded' }}</p>
+      <p><b>Drug allergies:</b> {{ p.allergy || 'None recorded' }}</p>
+    } @else if (tab() === 'visits') {
+      @for (v of visits(); track v.id) {
+        <p>{{ v.date }} | {{ v.doctor }} | {{ v.diagnosis }}</p>
+      } @empty {
+        <p>No visits yet</p>
+      }
+    } @else {
+      @for (v of visits(); track v.id) {
+        <p>{{ v.date }}: {{ v.prescription || 'No prescription recorded' }}</p>
+      } @empty {
+        <p>No prescriptions yet</p>
+      }
+    }
+  </section>
+} @else {
+  <p>Patient not found. <a routerLink="/patients">Back to patients</a></p>
+}

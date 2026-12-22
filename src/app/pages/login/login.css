@@ -1,0 +1,18 @@
+.page { display: flex; flex-wrap: wrap; min-height: 100vh; background: #fff; }
+.hero { flex: 1 1 480px; background: var(--dark); color: #fff; padding: 72px;
+  display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.hero h1 { margin: 0; font-size: 44px; line-height: 1.4; }
+.hero p { margin: 0; font-size: 18px; color: #CDE5E2; }
+.side { flex: 1 1 520px; display: flex; align-items: center; justify-content: center; padding: 48px; }
+form { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 20px; }
+h2, .center { margin: 0; }
+h2 { font-size: 30px; }
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
+input:not([type=checkbox]) { height: 48px; border: 1px solid #C5CDD3; border-radius: 8px; padding: 0 14px; font: inherit; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.check { flex-direction: row; align-items: center; }
+button { height: 48px; border: 0; border-radius: 8px; background: var(--main); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+a { color: var(--main); }
+small { color: #B3261E; margin-top: -14px; }
+.center { text-align: center; }
+@media (max-width: 600px) { .hero, .side { flex-basis: 100%; padding: 32px; } }

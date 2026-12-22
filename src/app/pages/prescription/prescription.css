@@ -1,0 +1,7 @@
+.card { background: #fff; border: 1px solid #E1E6E9; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; margin: 8px 0; }
+input, select, textarea { width: 100%; border: 1px solid #C5CDD3; border-radius: 8px; padding: 10px 12px; font: inherit; background: #fff; }
+button { border: 1px solid #C5CDD3; border-radius: 8px; background: #fff; padding: 10px 20px; margin-right: 8px; font: inherit; cursor: pointer; }
+button.main { background: var(--main); border-color: var(--main); color: #fff; }
+.warn { color: #B3261E; font-weight: 600; }

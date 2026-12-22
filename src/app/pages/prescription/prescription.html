@@ -1,0 +1,41 @@
+@if (patient(); as p) {
+  <h1>Prescription: {{ p.name }}</h1>
+  <p class="warn">Drug allergies: {{ p.allergy || 'None recorded' }}</p>
+
+  @if (visit()) {
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <ng-container formArrayName="drugs">
+        @for (drug of form.controls.drugs.controls; track drug) {
+          <section class="card grid" [formGroupName]="$index">
+            <label>Medicine <input formControlName="name"></label>
+            <label>Dose <input formControlName="dose"></label>
+            <label>Times
+              <select formControlName="times">
+                <option>Once daily</option>
+                <option>Twice daily</option>
+                <option>3 times daily</option>
+              </select>
+            </label>
+            <label>Duration (days) <input type="number" min="1" formControlName="days"></label>
+            <button type="button" (click)="removeDrug($index)">Delete</button>
+          </section>
+        }
+      </ng-container>
+
+      <button type="button" (click)="addDrug()">+ Add medicine</button>
+
+      <label>Patient instructions <textarea formControlName="instructions" rows="3"></textarea></label>
+
+      @if (form.invalid && form.touched) {
+        <p class="warn">Fill in the medicine, dose and duration.</p>
+      }
+
+      <button type="submit" class="main">Save and go to invoice</button>
+      <button type="button" (click)="print()">Print</button>
+    </form>
+  } @else {
+    <p>No visit yet. <a [routerLink]="['/visit', p.id]">Start a visit</a></p>
+  }
+} @else {
+  <p>Patient not found</p>
+}

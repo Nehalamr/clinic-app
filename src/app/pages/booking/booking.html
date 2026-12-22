@@ -1,0 +1,49 @@
+<h1>Book appointment</h1>
+<p>Step {{ step() }} of 4</p>
+
+<section class="card">
+  @if (step() === 1) {
+    <label>Patient
+      <select #p (change)="patientId.set(+p.value)">
+        <option value="0">Choose a patient</option>
+        @for (x of data.patients(); track x.id) {
+          <option [value]="x.id" [selected]="x.id === patientId()">{{ x.name }}</option>
+        }
+      </select>
+    </label>
+  } @else if (step() === 2) {
+    <label>Doctor
+      <select #d (change)="doctor.set(d.value); time.set('')">
+        <option value="">Choose a doctor</option>
+        @for (x of doctors; track x) {
+          <option [selected]="x === doctor()">{{ x }}</option>
+        }
+      </select>
+    </label>
+  } @else if (step() === 3) {
+    <label>Date
+      <input #day type="date" [min]="today" [value]="date()" (input)="date.set(day.value); time.set('')">
+    </label>
+    <div class="times">
+      @for (t of times; track t) {
+        <button type="button" [class.active]="time() === t" [disabled]="booked().includes(t)" (click)="time.set(t)">{{ t }}</button>
+      }
+    </div>
+    <label>Notes
+      <textarea #n rows="3" [value]="notes()" (input)="notes.set(n.value)"></textarea>
+    </label>
+  } @else {
+    <p><b>Patient:</b> {{ patientName() }}</p>
+    <p><b>Doctor:</b> {{ doctor() }}</p>
+    <p><b>Date:</b> {{ date() }} at {{ time() }}</p>
+  }
+</section>
+
+@if (step() > 1) {
+  <button type="button" (click)="step.set(step() - 1)">Previous</button>
+}
+@if (step() < 4) {
+  <button type="button" class="main" [disabled]="!canContinue()" (click)="step.set(step() + 1)">Next</button>
+} @else {
+  <button type="button" class="main" (click)="confirm()">Confirm booking</button>
+}

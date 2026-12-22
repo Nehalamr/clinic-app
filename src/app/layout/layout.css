@@ -1,0 +1,6 @@
+.shell { display: flex; flex-wrap: wrap; min-height: 100vh; }
+nav { flex: 1 0 220px; background: var(--dark); color: #fff; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; }
+nav strong { font-size: 20px; margin-bottom: 16px; }
+nav a { color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 8px; }
+nav a:hover, nav a.active { background: rgba(255, 255, 255, .14); }
+main { flex: 999 1 320px; min-width: 0; padding: 32px; }
