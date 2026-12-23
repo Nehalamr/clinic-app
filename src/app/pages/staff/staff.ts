@@ -1,9 +1,32 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { PatientData } from '../../services/patient-data';
 
 @Component({
-  imports: [],
   selector: 'app-staff',
-  styleUrl: './staff.css',
+  imports: [ReactiveFormsModule],
   templateUrl: './staff.html',
+  styleUrl: './staff.css',
 })
-export class Staff {}
+export class Staff {
+  data = inject(PatientData);
+  private fb = inject(FormBuilder);
+
+  form = this.fb.nonNullable.group({
+    name: ['', Validators.required],
+    role: ['Doctor'],
+    phone: ['', Validators.required],
+    from: ['', Validators.required],
+    to: ['', Validators.required],
+  });
+
+  save() {
+    const person = this.form.getRawValue();
+    if (this.form.invalid || person.to <= person.from) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.data.addStaff(person);
+    this.form.reset();
+  }
+}

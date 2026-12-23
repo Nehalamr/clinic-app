@@ -94,4 +94,24 @@ export class PatientData {
       list.map(v => (v.id === visitId ? { ...v, prescription } : v))
     );
   }
+    invoices = signal<{ patientId: number; total: number; method: string; date: string }[]>([]);
+
+  saveInvoice(patientId: number, total: number, method: string) {
+    this.invoices.update(list => [...list, { patientId, total, method, date: today() }]);
+  }
+    staff = signal([
+    { id: 1, name: 'Dr. Ahmed', role: 'Doctor', phone: '010xxxxxxxx', from: '10:00', to: '14:00' },
+    { id: 2, name: 'Dr. Mona', role: 'Doctor', phone: '010xxxxxxxx', from: '16:00', to: '20:00' },
+  ]);
+
+  addStaff(person: { name: string; role: string; phone: string; from: string; to: string }) {
+    this.staff.update(list => [...list, { ...person, id: Date.now() }]);
+  }
+    settings = signal({
+    clinicName: 'My Clinic',
+    phone: '',
+    address: '',
+    visitPrice: 200,
+    followUpPrice: 100,
+  });
 }

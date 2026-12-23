@@ -11,10 +11,9 @@ export class Booking {
   data = inject(PatientData);
   private router = inject(Router);
 
-  doctors = ['Dr. Ahmed', 'Dr. Mona'];
+  doctors = this.data.staff().filter(s => s.role === 'Doctor').map(s => s.name);
   times = ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30'];
   today = today();
-
   step = signal(1);
   patientId = signal(0);
   doctor = signal('');

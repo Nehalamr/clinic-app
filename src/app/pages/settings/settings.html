@@ -1,1 +1,12 @@
-<p>settings works!</p>
+<h1>Settings</h1>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <label>Clinic name <input formControlName="clinicName"></label>
+  <label>Phone <input type="tel" formControlName="phone"></label>
+  <label>Address <input formControlName="address"></label>
+  <label>Visit price (EGP) <input type="number" formControlName="visitPrice"></label>
+  <label>Follow-up price (EGP) <input type="number" formControlName="followUpPrice"></label>
+
+  <button type="submit" [disabled]="form.invalid">Save changes</button>
+  @if (saved()) { <p>Saved ✓</p> }
+</form>

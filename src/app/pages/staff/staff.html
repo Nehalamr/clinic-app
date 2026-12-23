@@ -1,1 +1,27 @@
-<p>staff works!</p>
+<h1>Doctors & staff</h1>
+
+<section class="card table">
+  <table>
+    <tr><th>Name</th><th>Role</th><th>Mobile</th><th>Working hours</th></tr>
+    @for (s of data.staff(); track s.id) {
+      <tr><td>{{ s.name }}</td><td>{{ s.role }}</td><td>{{ s.phone }}</td><td>{{ s.from }} - {{ s.to }}</td></tr>
+    }
+  </table>
+</section>
+
+<form class="card" [formGroup]="form" (ngSubmit)="save()">
+  <h2>Add staff member</h2>
+  <div class="grid">
+    <label>Name <input formControlName="name"></label>
+    <label>Role
+      <select formControlName="role"><option>Doctor</option><option>Reception</option><option>Nurse</option></select>
+    </label>
+    <label>Mobile <input type="tel" formControlName="phone"></label>
+    <label>From <input type="time" formControlName="from"></label>
+    <label>To <input type="time" formControlName="to"></label>
+  </div>
+  @if (form.touched) {
+    <p class="error">Fill in all fields. The end time must be after the start time.</p>
+  }
+  <button type="submit">Save</button>
+</form>

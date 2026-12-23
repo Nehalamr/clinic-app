@@ -1,1 +1,24 @@
-<p>invoice works!</p>
+@if (patient(); as p) {
+  <h1>Invoice: {{ p.name }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="pay()">
+    <label>Visit fee (EGP) <input type="number" formControlName="visitPrice"></label>
+    <label>Extra items (EGP) <input type="number" formControlName="extra"></label>
+    <label>Discount % <input type="number" formControlName="discount"></label>
+    <label>Tax % <input type="number" formControlName="tax"></label>
+    <label>Payment method
+      <select formControlName="method">
+        <option>Cash</option>
+        <option>Card</option>
+        <option>Insurance</option>
+      </select>
+    </label>
+
+    <h2>Total: EGP {{ total.toFixed(2) }}</h2>
+
+    <button type="submit" class="main" [disabled]="form.invalid">Confirm payment</button>
+    <button type="button" (click)="print()">Print</button>
+  </form>
+} @else {
+  <p>Patient not found</p>
+}
