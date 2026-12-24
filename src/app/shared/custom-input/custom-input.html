@@ -1,0 +1,6 @@
+<mat-form-field appearance="outline" class="w-100">
+  <mat-label>{{ label() }}</mat-label>
+  <input matInput #box [type]="type()" [value]="value() ?? ''" [disabled]="disabled()"
+    [errorStateMatcher]="matcher" (input)="typing(box.value)" (blur)="onTouched()">
+  <mat-error>Please check {{ label() }}</mat-error>
+</mat-form-field>
