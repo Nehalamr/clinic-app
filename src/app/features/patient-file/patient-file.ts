@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { PatientData } from '../../services/patient-data';
+import { PatientData } from '../../core/services/patient-data';
 
 @Component({
   selector: 'app-patient-file',

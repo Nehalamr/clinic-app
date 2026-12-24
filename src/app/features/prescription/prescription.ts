@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { PatientData } from '../../services/patient-data';
+import { PatientData } from '../../core/services/patient-data';
 
 @Component({
   selector: 'app-prescription',

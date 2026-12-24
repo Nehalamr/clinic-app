@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { PatientData, today } from '../../services/patient-data';
+import { PatientData, today } from '../../core/services/patient-data';
 
 @Component({
   selector: 'app-booking',
