@@ -1,0 +1,32 @@
+<section class="hero-home">
+  <div>
+    <h1>Your family’s health,<br><em>without the waiting room.</em></h1>
+    <p>Book online and follow your visits and prescriptions from one account.</p>
+    <a class="main-link" routerLink="/login">Book a visit</a>
+    <a routerLink="/services">Our services</a>
+  </div>
+  <div class="ticket">
+    <span>Sample appointment</span>
+    <strong>10:30</strong>
+    <b>Dr. Ahmed</b>
+    <span>Internal Medicine</span>
+  </div>
+</section>
+
+<section class="content">
+  <h2>Find your doctor</h2>
+  <div class="pills">
+    @for (s of specialties; track s) {
+      <button type="button" [class.active]="selected() === s" (click)="selected.set(s)">{{ s }}</button>
+    }
+  </div>
+  <div class="cards">
+    @for (d of filtered(); track d.name) {
+      <article>
+        <mat-icon>person</mat-icon>
+        <h3>{{ d.name }}</h3>
+        <span>{{ d.job }}</span>
+      </article>
+    }
+  </div>
+</section>

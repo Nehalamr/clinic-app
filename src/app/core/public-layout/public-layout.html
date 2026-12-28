@@ -1,0 +1,42 @@
+<div class="site">
+  <header>
+    <a class="logo" routerLink="/">My Clinic</a>
+
+    <nav>
+      @for (l of links; track l.path) {
+        <a [routerLink]="l.path" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">{{ l.label }}</a>
+      }
+    </nav>
+
+    <div class="actions">
+      @if (auth.session()?.role === 'user') {
+        <a routerLink="/user">My appointments</a>
+      } @else {
+        <a routerLink="/login">Sign in</a>
+      }
+      <a class="book" routerLink="/login">Book now</a>
+    </div>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+
+  <footer>
+    <div>
+      <strong>My Clinic</strong>
+      <p>Clinic address</p>
+      <p>Clinic phone</p>
+    </div>
+    <div>
+      <strong>Working hours</strong>
+      <p>Working days</p>
+      <p>Opening times</p>
+    </div>
+    <div>
+      <p><a routerLink="/services">Services</a></p>
+      <p><a routerLink="/doctors">Doctors</a></p>
+      <p><a routerLink="/contact">Contact us</a></p>
+    </div>
+  </footer>
+</div>

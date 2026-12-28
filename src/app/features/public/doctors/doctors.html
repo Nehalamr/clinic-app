@@ -1,0 +1,34 @@
+<section class="hero">
+  <h1>Meet our <em>doctors</em></h1>
+  <p>Search by name, specialty or day.</p>
+</section>
+
+<section class="filters">
+  <label>Doctor name
+    <input #name placeholder="Search..." (input)="search.set(name.value)">
+  </label>
+  <label>Specialty
+    <select #type (change)="specialty.set(type.value)">
+      @for (s of specialties; track s) { <option>{{ s }}</option> }
+    </select>
+  </label>
+  <label>Day
+    <select #when (change)="day.set(when.value)">
+      @for (d of days; track d) { <option>{{ d }}</option> }
+    </select>
+  </label>
+</section>
+
+<section class="list">
+  @for (d of filtered(); track d.name) {
+    <article>
+      <div class="photo"><mat-icon>person</mat-icon></div>
+      <h3>{{ d.name }}</h3>
+      <span>{{ d.job }}</span>
+      <p>{{ d.days.join(' · ') }}</p>
+      <a routerLink="/login">Book now</a>
+    </article>
+  } @empty {
+    <p>No doctors found.</p>
+  }
+</section>

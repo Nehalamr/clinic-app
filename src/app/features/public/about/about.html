@@ -1,0 +1,31 @@
+<section class="head">
+  <h1>About us</h1>
+  <p>A multi-specialty clinic with convenient appointments and clear follow-up.</p>
+</section>
+
+<section class="story">
+  <div>
+    <h2>Our story</h2>
+    <p>Write your clinic’s story here: when it opened, who founded it and what it aims to do.</p>
+  </div>
+  <div class="photo"><mat-icon>local_hospital</mat-icon></div>
+</section>
+
+<section class="values">
+  <h2>Our values</h2>
+  <div class="cards">
+    @for (v of values; track v.title) {
+      <article>
+        <mat-icon>{{ v.icon }}</mat-icon>
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.text }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="cta-box">
+  <h2>Ready to book?</h2>
+  <p>It only takes a few steps.</p>
+  <a routerLink="/login">Book appointment</a>
+</section>

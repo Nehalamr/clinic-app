@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { Auth } from '../../core/services/auth';
 
 @Component({
   selector: 'app-login',
@@ -11,6 +12,9 @@ import { Router, RouterLink } from '@angular/router';
 export class Login {
   private fb = inject(FormBuilder);
   private router = inject(Router);
+  private auth = inject(Auth);
+
+  error = signal('');
 
   form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -23,6 +27,12 @@ export class Login {
       this.form.markAllAsTouched();
       return;
     }
-    this.router.navigate(['/dashboard']);
+    const { email, password, remember } = this.form.getRawValue();
+    const session = this.auth.login(email, password, remember);
+    if (!session) {
+      alert('Wrong email or password');
+      return;
+    }
+    this.router.navigateByUrl(session.role === 'admin' ? '/dashboard' : '/user');
   }
 }

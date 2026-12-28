@@ -1,0 +1,15 @@
+.hero { text-align: center; padding: 64px 6% 72px; background: linear-gradient(135deg, #F0F9F7, #DDF0EC); }
+h1 { font-size: clamp(34px, 5vw, 52px); margin: 0 0 8px; color: #0B2F2C; }
+em { font-style: normal; color: #0F8A7F; }
+.wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1100px; margin: 48px auto 64px; padding: 0 24px; }
+form { display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #E5E9EC; border-radius: 24px; }
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+input, select, textarea { border: 1px solid #D5DCE0; border-radius: 10px; padding: 12px; font: inherit; background: #fff; }
+small { color: #B42318; }
+button { align-self: flex-start; border: 0; border-radius: 999px; padding: 14px 28px; background: #0F6A63; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.ok { color: #0F6A63; font-weight: 700; margin: 0; }
+aside { display: flex; flex-direction: column; gap: 16px; }
+.info { display: flex; gap: 16px; padding: 24px; border: 1px solid #E5E9EC; border-radius: 20px; }
+.info mat-icon { color: #0F6A63; }
+.info h3, .info p { margin: 0; }
+.map { flex: 1; min-height: 220px; display: grid; place-items: center; border-radius: 20px; background: #D6E8E6; color: #0F4C47; }

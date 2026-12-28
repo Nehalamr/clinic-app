@@ -1,0 +1,24 @@
+<section class="hero">
+  <h1>Health <em>articles</em></h1>
+  <p>General information, not a replacement for seeing a doctor.</p>
+</section>
+
+<section class="list">
+  @for (a of articles; track a.title) {
+    <article>
+      <div class="cover"><mat-icon>{{ a.icon }}</mat-icon></div>
+      <div class="body">
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.summary }}</p>
+        @if (opened() === a.title) {
+          <ul>
+            @for (p of a.points; track p) { <li>{{ p }}</li> }
+          </ul>
+        }
+        <button type="button" (click)="toggle(a.title)">
+          {{ opened() === a.title ? 'Show less' : 'Read article' }}
+        </button>
+      </div>
+    </article>
+  }
+</section>

@@ -1,0 +1,4 @@
+h2 { margin: 32px 0 16px; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #E5E9EC; }
+th, td { text-align: left; padding: 14px; border-bottom: 1px solid #E5E9EC; }
+th { color: #64748B; font-weight: 500; }

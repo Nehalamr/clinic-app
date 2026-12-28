@@ -1,0 +1,52 @@
+<section class="hero">
+  <h1>Get in <em>touch</em></h1>
+  <p>Send us a message or call us. In an emergency, call an ambulance (123).</p>
+</section>
+
+<section class="wrap">
+  <form [formGroup]="form" (ngSubmit)="send()">
+    <label>Name
+      <input formControlName="name">
+    </label>
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <small>Name is required</small>
+    }
+
+    <label>Mobile
+      <input type="tel" formControlName="phone" placeholder="01xxxxxxxxx">
+    </label>
+    @if (form.controls.phone.touched && form.controls.phone.invalid) {
+      <small>Enter a valid mobile number</small>
+    }
+
+    <label>Subject
+      <select formControlName="subject">
+        @for (s of subjects; track s) { <option>{{ s }}</option> }
+      </select>
+    </label>
+
+    <label>Message
+      <textarea rows="5" formControlName="message"></textarea>
+    </label>
+    @if (form.controls.message.touched && form.controls.message.invalid) {
+      <small>Write at least 10 characters</small>
+    }
+
+    <button type="submit">Send message</button>
+    @if (sent()) {
+      <p class="ok">Thank you, your message was received.</p>
+    }
+  </form>
+
+  <aside>
+    <div class="info">
+      <mat-icon>location_on</mat-icon>
+      <div><h3>Address</h3><p>Clinic address</p></div>
+    </div>
+    <div class="info">
+      <mat-icon>call</mat-icon>
+      <div><h3>Phone</h3><p>Clinic phone</p></div>
+    </div>
+    <div class="map">Map</div>
+  </aside>
+</section>

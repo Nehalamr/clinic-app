@@ -1,0 +1,16 @@
+<section class="head">
+  <h1>Our services</h1>
+  <p>Choose a specialty and see the starting price. Prices are examples.</p>
+</section>
+
+<section class="list">
+  @for (s of services; track s.name) {
+    <article>
+      <div class="icon">{{ s.icon }}</div>
+      <h3>{{ s.name }}</h3>
+      <p>{{ s.text }}</p>
+      <strong>From EGP {{ s.price }}</strong>
+      <a routerLink="/login">Book now →</a>
+    </article>
+  }
+</section>
