@@ -1,0 +1,22 @@
+<h1>My requests</h1>
+
+<form class="card" [formGroup]="form" (ngSubmit)="send()">
+  <label>Request type
+    <select formControlName="type">
+      @for (t of types; track t) { <option>{{ t }}</option> }
+    </select>
+  </label>
+  <label>Details <textarea formControlName="details" rows="3"></textarea></label>
+  <button type="submit" [disabled]="form.invalid">Send request</button>
+</form>
+
+<section class="card table">
+  <table>
+    <tr><th>Request</th><th>Details</th><th>Status</th></tr>
+    @for (r of list(); track $index) {
+      <tr><td>{{ r.type }}</td><td>{{ r.details }}</td><td>Under review</td></tr>
+    } @empty {
+      <tr><td colspan="3">No requests yet</td></tr>
+    }
+  </table>
+</section>

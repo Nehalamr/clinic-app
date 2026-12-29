@@ -1,8 +1,10 @@
-<div class="tabs">
-  <a routerLink="/user">My appointments</a>
-  <button type="button" (click)="logout()">Sign out</button>
-</div>
-
-<div class="content">
-  <router-outlet />
-</div>
+<nav>
+  <strong>My Clinic</strong>
+  <a routerLink="appointments" routerLinkActive="on">My appointments</a>
+  <a routerLink="record" routerLinkActive="on">Medical record</a>
+  <a routerLink="invoices" routerLinkActive="on">Invoices</a>
+  <a routerLink="account" routerLinkActive="on">Account</a>
+  <a routerLink="requests" routerLinkActive="on">Requests</a>
+  <a class="out" routerLink="/login" (click)="auth.logout()">Sign out</a>
+</nav>
+<main><router-outlet /></main>

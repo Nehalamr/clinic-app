@@ -1,0 +1,25 @@
+<h1>My appointments</h1>
+
+<section class="card table">
+  <h2>Upcoming</h2>
+  <table>
+    <tr><th>Date</th><th>Time</th><th>Doctor</th><th>Status</th></tr>
+    @for (a of upcoming(); track a.id) {
+      <tr><td>{{ a.date }}</td><td>{{ a.time }}</td><td>{{ a.doctor }}</td><td>{{ a.status }}</td></tr>
+    } @empty {
+      <tr><td colspan="4">No upcoming appointments</td></tr>
+    }
+  </table>
+</section>
+
+<section class="card table">
+  <h2>Past visits</h2>
+  <table>
+    <tr><th>Date</th><th>Doctor</th><th>Diagnosis</th></tr>
+    @for (v of past(); track v.id) {
+      <tr><td>{{ v.date }}</td><td>{{ v.doctor }}</td><td>{{ v.diagnosis }}</td></tr>
+    } @empty {
+      <tr><td colspan="3">No past visits</td></tr>
+    }
+  </table>
+</section>

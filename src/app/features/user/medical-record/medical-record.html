@@ -1,0 +1,19 @@
+<h1>Medical record</h1>
+
+<section class="card">
+  <p><b>Blood type:</b> {{ patient?.bloodType || 'Unknown' }}</p>
+  <p><b>Chronic conditions:</b> {{ patient?.conditions?.join(', ') || 'None recorded' }}</p>
+  <p><b>Allergies:</b> {{ patient?.allergy || 'None recorded' }}</p>
+</section>
+
+<section class="card table">
+  <h2>Prescriptions</h2>
+  <table>
+    <tr><th>Date</th><th>Doctor</th><th>Medicines</th></tr>
+    @for (v of visits; track v.id) {
+      <tr><td>{{ v.date }}</td><td>{{ v.doctor }}</td><td>{{ v.prescription || '-' }}</td></tr>
+    } @empty {
+      <tr><td colspan="3">No records yet</td></tr>
+    }
+  </table>
+</section>

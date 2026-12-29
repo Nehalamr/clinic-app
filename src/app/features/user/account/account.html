@@ -1,0 +1,8 @@
+<h1>My account</h1>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <label>Name <input formControlName="name"></label>
+  <label>Mobile <input formControlName="phone"></label>
+  <button type="submit">Save</button>
+  @if (saved()) { <p>Saved ✓</p> }
+</form>

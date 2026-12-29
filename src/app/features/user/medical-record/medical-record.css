@@ -1,0 +1,4 @@
+.card { background: #fff; border: 1px solid #E6EAF0; border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #E6EAF0; }
